@@ -31,9 +31,10 @@ Any provider that serves `/.well-known/openid-configuration` works.
    `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` on the stack's page, or with
    `homelab stacks var set actual <NAME> --value-stdin` (`--secret` for the
    secret).
-4. Restart `actual.service`. At each start Actual reads the three values
-   and saves them, and the sign-in page then shows Sign in with OpenID. All
-   three must be set, or Actual starts with the settings it had.
+4. Restart `actual.service` on the stack's page, or
+   `homelab services restart actual-actual`. At each start Actual reads the
+   three values and saves them. All three must be set, or Actual starts
+   with the settings it had.
 
 The first account to sign in becomes the server's owner, and with a
 server password set, that sign-in asks for it once. Actual lets in no
@@ -59,12 +60,12 @@ catch a write halfway. The budgets themselves, the `file-*.blob` files in
 
 To restore, or to move an existing install in:
 
-1. Stop `actual.service` on the stack's page.
-2. Restore `/var/lib/private/actual` in the stack. Then copy the saved
-   `server-files` and `user-files` folders from
-   `/var/backup/actual/current` over it, keeping the owner of
-   `/var/lib/private/actual`. From an existing install, copy its
-   `server-files` and `user-files` folders there instead.
+1. Stop `actual.service` on the stack's page, or
+   `homelab services stop actual-actual`.
+2. Restore both folders from your backup. Then copy `server-files` and
+   `user-files` from `/var/backup/actual/current` over the ones in
+   `/var/lib/private/actual`, keeping the owner of that folder. From an
+   existing install, copy its `server-files` and `user-files` there instead.
 3. Start the service.
 
 <!-- manifest:start -->
