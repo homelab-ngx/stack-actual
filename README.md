@@ -27,7 +27,8 @@ Any provider that serves `/.well-known/openid-configuration` works.
    `https://budget.<your domain>/openid/callback`.
 2. Actual asks for the scopes `openid email profile`. It names each user
    by the `preferred_username` claim, or `email` when that is missing.
-3. Set `OIDC_ISSUER_URL` (such as `https://auth.example.com`),
+3. Set `OIDC_ISSUER_URL` to the `issuer` its discovery document names
+   (such as `https://auth.example.com`),
    `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` on the stack's page, or with
    `homelab stacks var set actual <NAME> --value-stdin` (`--secret` for the
    secret).
