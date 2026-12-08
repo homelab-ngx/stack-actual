@@ -1,10 +1,20 @@
 {
   "$schema": "https://homelab-ngx.com/schema/stack-1.json",
-  "version": "1.0",
+  "version": "1.1",
   "name": "actual",
+  "description": "Actual Budget sync server and web app for envelope budgeting.",
   "nixpkgs": "nixos-unstable",
   "icon": "actual-budget",
-  "services": [{ "unit": "actual.service", "icon": "actual-budget", "package": "config.services.actual.package" }],
+  "services": [
+    {
+      "unit": "actual.service",
+      "label": "Actual Budget",
+      "description": "Local-first personal finance app.",
+      "upstream": "https://actualbudget.org",
+      "icon": "actual-budget",
+      "package": "config.services.actual.package"
+    }
+  ],
   "grants": {
     "routes": [{ "host": "budget", "port": 5006 }]
   },
