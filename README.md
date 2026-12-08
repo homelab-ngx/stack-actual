@@ -72,6 +72,12 @@ To restore, or to move an existing install in:
 <!-- manifest:start -->
 <!-- Made from homelab-stack.json. Change the manifest, not these lines. -->
 
+Actual Budget sync server and web app for envelope budgeting.
+
+## Services
+
+- [Actual Budget](https://actualbudget.org) (`actual.service`): Local-first personal finance app.
+
 ## Grants
 
 You approve each of these before the stack starts.
@@ -103,7 +109,7 @@ An update is kept when all of this holds, and rolled back when it does not.
 - `actual.service` is active.
 - Port 5006 answers at `/health`.
 
-Manifest version 1.0, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
+Manifest version 1.1, built with nixpkgs `nixos-unstable`. Runs on [homelab-ngx](https://github.com/homelab-ngx/homelab-ngx).
 
 <!-- manifest:end -->
 
